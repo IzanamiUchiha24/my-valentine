@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Card 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #f67280 100%);
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff4757;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .question {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .buttons-container {
+            position: relative;
+            min-height: 200px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d, #ff4757);
+            color: white;
+            position: relative;
+            z-index: 100;
+            transform-origin: center;
+        }
+
+        .btn-yes:hover {
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #dfe6e9, #b2bec3);
+            color: #2d3436;
+            position: absolute;
+            transition: all 0.2s ease;
+            z-index: 50;
+        }
+
+        .btn-no:hover {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 600px) {
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .buttons-container {
+                min-height: 180px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Celebration Page */
+        .celebration {
+            flex-direction: column;
+            position: relative;
+        }
+
+        .celebration-content {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .celebration h1 {
+            font-size: 3rem;
+            color: #ff4757;
+            margin-bottom: 1rem;
+            animation: bounce 0.6s ease;
+        }
+
+        .celebration-message {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .gif-container {
+            margin: 2rem 0;
+            max-width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff4757;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .heart {
+            color: #ff4757;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+
+        .instructions strong {
+            color: #ff4757;
+        }
+    </style>
+</head>
+<body>
+    <!-- Question Page -->
+    <div class="page active" id="question-page">
+        <div class="card">
+            <div class="heart">💕</div>
+            <h1>Happy Valentine's Day!</h1>
+            <p class="question">Will you be my Valentine?</p>
+            <div class="buttons-container" id="buttons-container">
+                <button class="btn btn-yes" id="yes-btn">Yes! 💖</button>
+                <button class="btn btn-no" id="no-btn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Page -->
+    <div class="page" id="celebration-page">
+        <div class="celebration">
+            <div class="celebration-content">
+                <h1>Yay! 🎉</h1>
+                <p class="celebration-message">I knew you'd say yes! You made my day! 💕</p>
+                
+                <div class="gif-container">
+                    <img id="celebration-gif" src="dubu.gif" alt="Celebration">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const questionPage = document.getElementById('question-page');
+        const celebrationPage = document.getElementById('celebration-page');
+        const buttonsContainer = document.getElementById('buttons-container');
+
+        // Different "no" responses
+        const noResponses = [
+            "No",
+            "Are you sure?",
+            "Really?",
+            "Think again!",
+            "Don't be shy!",
+            "Give it a chance!",
+            "Pretty please?",
+            "You're breaking my heart 💔",
+            "Is that your final answer?",
+            "Come on!",
+            "Just say yes!",
+            "I'll be sad 🥺",
+            "Please reconsider!",
+            "You know you want to!",
+            "Don't make me cry!"
+        ];
+
+        let noClickCount = 0;
+        let currentYesSize = 1;
+
+        // Initialize No button position
+        function initializeNoButton() {
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Position No button to the right initially with some spacing
+            const spacing = 20;
+            noBtn.style.left = (containerRect.width / 2 + spacing) + 'px';
+            noBtn.style.top = '50%';
+            noBtn.style.transform = 'translateY(-50%)';
+        }
+
+        // Call on load
+        window.addEventListener('load', initializeNoButton);
+        window.addEventListener('resize', initializeNoButton);
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#ff4757', '#ff6b9d', '#ffa502', '#ff6348', '#ff7979'];
+            const confettiCount = 100;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    celebrationPage.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // Yes button clicked
+        yesBtn.addEventListener('click', () => {
+            questionPage.classList.remove('active');
+            celebrationPage.classList.add('active');
+            createConfetti();
+            // Keep creating confetti
+            setInterval(createConfetti, 3000);
+        });
+
+        // No button clicked
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Change text
+            noClickCount++;
+            if (noClickCount < noResponses.length) {
+                noBtn.textContent = noResponses[noClickCount];
+            }
+
+            // Make Yes button bigger
+            currentYesSize += 0.2;
+            yesBtn.style.transform = `scale(${currentYesSize})`;
+
+            // Move No button to random position
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            const maxX = containerRect.width - btnWidth;
+            const maxY = containerRect.height - btnHeight;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transform = 'translate(0, 0)';
+
+            // Make No button smaller after many clicks
+            if (noClickCount > 5) {
+                const scale = Math.max(0.5, 1 - (noClickCount - 5) * 0.05);
+                noBtn.style.transform = `scale(${scale})`;
+            }
+        });
+
+        // Mobile: Move No button on hover too
+        noBtn.addEventListener('mouseenter', () => {
+            if (noClickCount > 3) {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const btnWidth = noBtn.offsetWidth;
+                const btnHeight = noBtn.offsetHeight;
+                
+                const maxX = containerRect.width - btnWidth;
+                const maxY = containerRect.height - btnHeight;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
